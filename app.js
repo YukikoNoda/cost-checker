@@ -4,29 +4,19 @@ document.querySelector('.add-product').addEventListener('click', function() {
   productDiv.className = 'product';
   // 商品数からラベルを決定
   const label = String.fromCharCode(65 + productsDiv.children.length); // 65 = 'A'
-  if (productsDiv.children.length >= 2) {
-    // C商品以降はラベルとバツをflexで左右に
     productDiv.innerHTML = `
       <div class="product-header-flex">
-        <span class="product-label">${label}</span>
+        <div>
+          <span class="product-label">${label}</span>
+        </div>
         <button type="button" class="remove">✕</button>
       </div>
       <div class="product-inputs">
         <input type="number" name="price" placeholder="価格(円)" min="1" required="">
-        <input type="number" name="weight" placeholder="内容量(g)" min="1" required="">
+        <input type="number" name="weight" placeholder="内容量(例: g, ml, 個)" min="1" required="">
       </div>
     `;
-  } else {
-    // A,Bは従来通り
-    productDiv.innerHTML = `
-      <span class="product-label">${label}</span>
-      <button type="button" class="remove">✕</button>
-      <div class="product-inputs">
-        <input type="number" name="price" placeholder="価格(円)" min="1" required="">
-        <input type="number" name="weight" placeholder="内容量(g)" min="1" required="">
-      </div>
-    `;
-  }
+
   productsDiv.appendChild(productDiv);
   productDiv.querySelector('.remove').addEventListener('click', function() {
     productDiv.remove();
@@ -82,7 +72,7 @@ document.getElementById('product-form').addEventListener('submit', function(e) {
     if (results[i] === null) return;
     const span = document.createElement('span');
     span.className = 'unit-price-label';
-    span.textContent = ` 1gあたり${results[i].unit.toFixed(2)}円`;
+    span.textContent = ` 単価あたり${results[i].unit.toFixed(2)}円`;
     // product-labelの直後に挿入
     const label = p.querySelector('.product-label');
     if (label) label.after(span);
