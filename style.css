@@ -70,6 +70,7 @@ h1 {
   border: 1px solid rgba(0,0,0,0.2);
   padding: 12px 14px;
   outline: none;
+  font-size: 16px;
 
   &:focus {
     border-color: #ff6f61; 
@@ -95,16 +96,16 @@ button {
   color:#ff6f61;
   background: #fff;
 
-  &:hover {
+  /* &:hover {
   background: #fff1ef;
-  }
+  } */
 }
 .submit-btn {
   background: #ff6f61;
-
+/* 
   &:hover {
     opacity: 0.9;
-  }
+  } */
 }
 #result {
   margin-top: 20px;

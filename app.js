@@ -19,7 +19,7 @@ function getOrCreateClearBtn() {
           </div>
           <div class="product-inputs">
             <input type="number" name="price" placeholder="価格 (円)" min="1" required="">
-            <input type="number" name="weight" placeholder="内容量 (例: g, ml, 個)" min="1" required="">
+            <input type="number" name="weight" placeholder="内容量 (例: g, 個)" min="1" required="">
           </div>
         `;
         productsDiv.appendChild(productDiv);
@@ -53,7 +53,7 @@ document.querySelector('.add-product').addEventListener('click', function() {
       </div>
       <div class="product-inputs">
         <input type="number" name="price" placeholder="価格 (円)" min="1" required="">
-        <input type="number" name="weight" placeholder="内容量 (例: g, ml, 個)" min="1" required="">
+        <input type="number" name="weight" placeholder="内容量 (例: g, 個)" min="1" required="">
       </div>
     `;
 
@@ -155,7 +155,7 @@ document.getElementById('product-form').addEventListener('submit', function(e) {
             </div>
             <div class="product-inputs">
               <input type="number" name="price" placeholder="価格 (円)" min="1" required="">
-              <input type="number" name="weight" placeholder="内容量 (例: g, ml, 個)" min="1" required="">
+              <input type="number" name="weight" placeholder="内容量 (例: g, 個)" min="1" required="">
             </div>
           `;
           productsDiv.appendChild(productDiv);
