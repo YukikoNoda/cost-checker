@@ -12,8 +12,8 @@ document.querySelector('.add-product').addEventListener('click', function() {
         <button type="button" class="remove">✕</button>
       </div>
       <div class="product-inputs">
-        <input type="number" name="price" placeholder="価格(円)" min="1" required="">
-        <input type="number" name="weight" placeholder="内容量(例: g, ml, 個)" min="1" required="">
+        <input type="number" name="price" placeholder="価格 (円)" min="1" required="">
+        <input type="number" name="weight" placeholder="内容量 (例: g, ml, 個)" min="1" required="">
       </div>
     `;
 
@@ -80,7 +80,46 @@ document.getElementById('product-form').addEventListener('submit', function(e) {
   // 最安商品名をまとめて表示
   if (cheapestIndexes.length > 0) {
     const names = cheapestIndexes.map(i => String.fromCharCode(65 + i));
-    document.getElementById('result').innerHTML = `<div>${names.join(',')}がお得！</div>`;
+    const resultDiv = document.createElement('div');
+    resultDiv.style.display = 'flex';
+    resultDiv.style.justifyContent = 'space-between';
+    resultDiv.style.alignItems = 'center';
+    resultDiv.innerHTML = `<span>${names.join(',')}がお得！</span>`;
+    // クリアボタン
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.textContent = '×';
+    clearBtn.title = '全てクリア';
+    clearBtn.style.background = 'none';
+    clearBtn.style.border = 'none';
+    clearBtn.style.color = '#888';
+    clearBtn.style.fontSize = '1.1em';
+    clearBtn.style.cursor = 'pointer';
+    clearBtn.style.marginLeft = '8px';
+    clearBtn.addEventListener('click', function() {
+      // 商品欄をA/Bのみに戻し、入力欄・結果をリセット
+      const productsDiv = document.getElementById('products');
+      productsDiv.innerHTML = '';
+      for (let j = 0; j < 2; j++) {
+        const productDiv = document.createElement('div');
+        productDiv.className = 'product';
+        productDiv.innerHTML = `
+          <div class="product-header-flex">
+            <div><span class="product-label">${String.fromCharCode(65 + j)}</span></div>
+          </div>
+          <div class="product-inputs">
+            <input type="number" name="price" placeholder="価格 (円)" min="1" required="">
+            <input type="number" name="weight" placeholder="内容量 (例: g, ml, 個)" min="1" required="">
+          </div>
+        `;
+        productsDiv.appendChild(productDiv);
+      }
+      document.getElementById('result').innerHTML = '';
+    });
+    resultDiv.appendChild(clearBtn);
+    const resultElem = document.getElementById('result');
+    resultElem.innerHTML = '';
+    resultElem.appendChild(resultDiv);
   } else {
     document.getElementById('result').innerHTML = '';
   }
