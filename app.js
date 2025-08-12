@@ -1,3 +1,43 @@
+// クリアボタン生成関数（グローバル化）
+function getOrCreateClearBtn() {
+  let clearBtn = document.querySelector('#result .clear-result-btn');
+  if (!clearBtn) {
+    clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'clear-result-btn';
+    clearBtn.textContent = '×';
+    clearBtn.title = '全てクリア';
+    clearBtn.addEventListener('click', function() {
+      const productsDiv = document.getElementById('products');
+      productsDiv.innerHTML = '';
+      for (let j = 0; j < 2; j++) {
+        const productDiv = document.createElement('div');
+        productDiv.className = 'product';
+        productDiv.innerHTML = `
+          <div class="product-header-flex">
+            <div><span class="product-label">${String.fromCharCode(65 + j)}</span></div>
+          </div>
+          <div class="product-inputs">
+            <input type="number" name="price" placeholder="価格 (円)" min="1" required="">
+            <input type="number" name="weight" placeholder="内容量 (例: g, ml, 個)" min="1" required="">
+          </div>
+        `;
+        productsDiv.appendChild(productDiv);
+      }
+      const resultElem = document.getElementById('result');
+      resultElem.innerHTML = '';
+      resultElem.appendChild(clearBtn);
+    });
+  }
+  return clearBtn;
+}
+
+// 初期表示時にも全クリアボタンを#resultに追加
+window.addEventListener('DOMContentLoaded', function() {
+  const resultElem = document.getElementById('result');
+  resultElem.innerHTML = '';
+  resultElem.appendChild(getOrCreateClearBtn());
+});
 document.querySelector('.add-product').addEventListener('click', function() {
   const productsDiv = document.getElementById('products');
   const productDiv = document.createElement('div');
@@ -50,8 +90,13 @@ document.getElementById('product-form').addEventListener('submit', function(e) {
   }
   // 最安値を計算
   const validUnits = results.filter(r => r !== null).map(r => r.unit);
+  const resultElem = document.getElementById('result');
   if (validUnits.length === 0) {
-    document.getElementById('result').innerHTML = '<div>入力が不足しています。</div>';
+    resultElem.innerHTML = '';
+    const span = document.createElement('span');
+    span.textContent = '入力が不足しています。';
+    resultElem.appendChild(span);
+    resultElem.appendChild(getOrCreateClearBtn());
     // 単価表示を消す
     products.forEach(p => {
       const old = p.querySelector('.unit-price-label');
@@ -79,48 +124,47 @@ document.getElementById('product-form').addEventListener('submit', function(e) {
   });
   // 最安商品名をまとめて表示
   if (cheapestIndexes.length > 0) {
-    const names = cheapestIndexes.map(i => String.fromCharCode(65 + i));
-    const resultDiv = document.createElement('div');
-    resultDiv.style.display = 'flex';
-    resultDiv.style.justifyContent = 'space-between';
-    resultDiv.style.alignItems = 'center';
-    resultDiv.innerHTML = `<span>${names.join(',')}がお得！</span>`;
-    // クリアボタン
-    const clearBtn = document.createElement('button');
-    clearBtn.type = 'button';
-    clearBtn.textContent = '×';
-    clearBtn.title = '全てクリア';
-    clearBtn.style.background = 'none';
-    clearBtn.style.border = 'none';
-    clearBtn.style.color = '#888';
-    clearBtn.style.fontSize = '1.1em';
-    clearBtn.style.cursor = 'pointer';
-    clearBtn.style.marginLeft = '8px';
-    clearBtn.addEventListener('click', function() {
-      // 商品欄をA/Bのみに戻し、入力欄・結果をリセット
-      const productsDiv = document.getElementById('products');
-      productsDiv.innerHTML = '';
-      for (let j = 0; j < 2; j++) {
-        const productDiv = document.createElement('div');
-        productDiv.className = 'product';
-        productDiv.innerHTML = `
-          <div class="product-header-flex">
-            <div><span class="product-label">${String.fromCharCode(65 + j)}</span></div>
-          </div>
-          <div class="product-inputs">
-            <input type="number" name="price" placeholder="価格 (円)" min="1" required="">
-            <input type="number" name="weight" placeholder="内容量 (例: g, ml, 個)" min="1" required="">
-          </div>
-        `;
-        productsDiv.appendChild(productDiv);
-      }
-      document.getElementById('result').innerHTML = '';
-    });
-    resultDiv.appendChild(clearBtn);
+  const names = cheapestIndexes.map(i => String.fromCharCode(65 + i));
+  resultElem.innerHTML = '';
+  const resultSpan = document.createElement('span');
+  // お得なアルファベットすべてを大きく
+  const winnerHtml = names.map(n => `<span class=\"big-winner\">${n}</span>`).join(',');
+  resultSpan.innerHTML = `${winnerHtml}がお得！`;
+  resultElem.appendChild(resultSpan);
+  resultElem.appendChild(getOrCreateClearBtn());
+  } else {
+    // クリアボタン（常時表示）
     const resultElem = document.getElementById('result');
     resultElem.innerHTML = '';
-    resultElem.appendChild(resultDiv);
-  } else {
-    document.getElementById('result').innerHTML = '';
+    let clearBtn = document.querySelector('#result .clear-result-btn');
+    if (!clearBtn) {
+      clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'clear-result-btn';
+      clearBtn.textContent = '×';
+      clearBtn.title = '全てクリア';
+      clearBtn.addEventListener('click', function() {
+        const productsDiv = document.getElementById('products');
+        productsDiv.innerHTML = '';
+        for (let j = 0; j < 2; j++) {
+          const productDiv = document.createElement('div');
+          productDiv.className = 'product';
+          productDiv.innerHTML = `
+            <div class="product-header-flex">
+              <div><span class="product-label">${String.fromCharCode(65 + j)}</span></div>
+            </div>
+            <div class="product-inputs">
+              <input type="number" name="price" placeholder="価格 (円)" min="1" required="">
+              <input type="number" name="weight" placeholder="内容量 (例: g, ml, 個)" min="1" required="">
+            </div>
+          `;
+          productsDiv.appendChild(productDiv);
+        }
+        document.getElementById('result').innerHTML = '';
+      });
+      resultElem.appendChild(clearBtn);
+    } else {
+      resultElem.appendChild(clearBtn);
+    }
   }
 });
